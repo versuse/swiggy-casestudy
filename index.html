@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Swiggy Case Study — Vishnu C</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,400&family=Source+Serif+4:ital,wght@0,300;0,400;0,600;1,300&display=swap" rel="stylesheet"/>
+<style>
+:root {
+  --bg: #FAFAF7;
+  --ink: #1C1C1A;
+  --muted: #6B6B67;
+  --light: #EBEBЕ6;
+  --border: #E2E2DC;
+  --orange: #E8500A;
+  --orange-soft: #FDF0E8;
+  --orange-border: #F5C4A0;
+  --green: #1A6B3C;
+  --green-soft: #EAF4EE;
+  --green-border: #A8D5B8;
+  --blue: #1A3A6B;
+  --blue-soft: #EAF0FA;
+  --blue-border: #A8BEE0;
+  --amber: #7A4800;
+  --amber-soft: #FDF6E8;
+  --amber-border: #EDD38A;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: 'Source Serif 4', Georgia, serif;
+  font-size: 17px;
+  line-height: 1.75;
+  font-weight: 300;
+}
+
+/* LAYOUT */
+.page { max-width: 720px; margin: 0 auto; padding: 0 32px 120px; }
+
+/* COVER */
+.cover {
+  padding: 80px 0 60px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 64px;
+  position: relative;
+}
+.cover-tag {
+  display: inline-block;
+  font-family: 'Source Serif 4', serif;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--orange);
+  margin-bottom: 24px;
+}
+.cover-tag::before {
+  content: '';
+  display: inline-block;
+  width: 20px;
+  height: 1px;
+  background: var(--orange);
+  vertical-align: middle;
+  margin-right: 10px;
+}
+.cover h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(38px, 6vw, 58px);
+  font-weight: 700;
+  line-height: 1.08;
+  color: var(--ink);
+  margin-bottom: 24px;
+  letter-spacing: -0.02em;
+}
+.cover h1 em {
+  font-style: italic;
+  font-weight: 400;
+  color: var(--orange);
+}
+.cover-deck {
+  font-size: 18px;
+  color: var(--muted);
+  line-height: 1.6;
+  max-width: 560px;
+  margin-bottom: 40px;
+  font-weight: 300;
+}
+.cover-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 32px;
+  padding-top: 32px;
+  border-top: 1px solid var(--border);
+}
+.meta-item { display: flex; flex-direction: column; gap: 3px; }
+.meta-label {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--muted);
+  font-weight: 600;
+}
+.meta-val { font-size: 14px; font-weight: 400; color: var(--ink); }
+
+/* SECTIONS */
+.cs-section { margin-bottom: 72px; }
+
+.section-label {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 20px;
+}
+.section-label-num {
+  font-family: 'Playfair Display', serif;
+  font-size: 13px;
+  font-style: italic;
+  color: var(--orange);
+}
+.section-label-line {
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+}
+.section-label-text {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.cs-section h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 30px;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--ink);
+  margin-bottom: 24px;
+  letter-spacing: -0.01em;
+}
+
+.cs-section p {
+  margin-bottom: 18px;
+  color: var(--ink);
+}
+.cs-section p:last-child { margin-bottom: 0; }
+
+/* CALLOUTS */
+.callout {
+  border-radius: 6px;
+  padding: 18px 22px;
+  margin: 28px 0;
+  border-left: 3px solid;
+}
+.callout.orange {
+  background: var(--orange-soft);
+  border-color: var(--orange);
+}
+.callout.green {
+  background: var(--green-soft);
+  border-color: var(--green);
+}
+.callout.blue {
+  background: var(--blue-soft);
+  border-color: var(--blue);
+}
+.callout.amber {
+  background: var(--amber-soft);
+  border-color: #D4922A;
+}
+.callout-label {
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  margin-bottom: 6px;
+}
+.callout.orange .callout-label { color: var(--orange); }
+.callout.green .callout-label { color: var(--green); }
+.callout.blue .callout-label { color: var(--blue); }
+.callout.amber .callout-label { color: #7A4800; }
+.callout p {
+  font-size: 15px;
+  line-height: 1.65;
+  margin: 0;
+}
+.callout.orange p { color: #7A2800; }
+.callout.green p { color: #0D3D22; }
+.callout.blue p { color: #0F2550; }
+.callout.amber p { color: #4A2C00; }
+
+/* METRIC CARDS */
+.metric-trio {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin: 28px 0;
+}
+.metric-card {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 18px 16px;
+  background: white;
+}
+.metric-card.star {
+  border-color: var(--orange-border);
+  background: var(--orange-soft);
+}
+.metric-card-type {
+  font-size: 9px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--muted);
+  margin-bottom: 8px;
+}
+.metric-card.star .metric-card-type { color: var(--orange); }
+.metric-card-name {
+  font-family: 'Playfair Display', serif;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 6px;
+  line-height: 1.3;
+}
+.metric-card.star .metric-card-name { color: var(--orange); }
+.metric-card-desc {
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.5;
+  font-weight: 300;
+}
+
+/* REC CARDS */
+.rec-card {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 24px 26px;
+  margin-bottom: 20px;
+  background: white;
+}
+.rec-card-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+.rec-card-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 19px;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.2;
+}
+.rec-card-tag {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 3px 10px;
+  white-space: nowrap;
+  flex-shrink: 0;
+  margin-top: 3px;
+}
+.rec-card p {
+  font-size: 15px;
+  line-height: 1.7;
+  color: var(--ink);
+  margin-bottom: 14px;
+}
+.rec-test {
+  background: var(--bg);
+  border-radius: 6px;
+  padding: 12px 16px;
+  border: 1px solid var(--border);
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 1.6;
+}
+.rec-test strong { color: var(--ink); font-weight: 600; }
+
+/* IMPACT NUMBERS */
+.impact-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1px;
+  background: var(--border);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+  margin: 28px 0;
+}
+.impact-cell {
+  background: white;
+  padding: 24px 20px;
+  text-align: center;
+}
+.impact-num {
+  font-family: 'Playfair Display', serif;
+  font-size: 36px;
+  font-weight: 700;
+  color: var(--orange);
+  line-height: 1;
+  margin-bottom: 8px;
+}
+.impact-lbl {
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.5;
+  font-weight: 300;
+}
+
+/* CLOSING LINE */
+.closing {
+  font-family: 'Playfair Display', serif;
+  font-size: 22px;
+  font-style: italic;
+  color: var(--ink);
+  text-align: center;
+  padding: 48px 0;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  margin: 48px 0;
+  line-height: 1.4;
+}
+
+/* FOOTER */
+.footer {
+  text-align: center;
+  font-size: 13px;
+  color: var(--muted);
+  padding-top: 32px;
+  line-height: 1.8;
+}
+.footer strong { color: var(--ink); }
+
+/* DIVIDER */
+.ruled { border: none; border-top: 1px solid var(--border); margin: 48px 0; }
+
+/* ANIMATIONS */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.cover { animation: fadeUp 0.6s ease both; }
+.cs-section { animation: fadeUp 0.5s ease both; }
+.cs-section:nth-child(2) { animation-delay: 0.1s; }
+.cs-section:nth-child(3) { animation-delay: 0.15s; }
+.cs-section:nth-child(4) { animation-delay: 0.2s; }
+.cs-section:nth-child(5) { animation-delay: 0.25s; }
+.cs-section:nth-child(6) { animation-delay: 0.3s; }
+
+@media (max-width: 600px) {
+  .page { padding: 0 20px 80px; }
+  .cover { padding: 48px 0 40px; }
+  .metric-trio, .impact-row { grid-template-columns: 1fr; }
+  .impact-row { background: none; border: none; gap: 8px; }
+  .impact-cell { border: 1px solid var(--border); border-radius: 8px; }
+}
+</style>
+</head>
+<body>
+<div class="page">
+
+<!-- COVER -->
+<div class="cover">
+  <div class="cover-tag">Product Analysis · Case Study</div>
+  <h1>Why Swiggy's food users<br/>never try <em>Instamart</em></h1>
+  <p class="cover-deck">A diagnosis of the cross-vertical adoption gap — why 65% of Swiggy users are stuck on one service, and three specific interventions to close that gap.</p>
+  <div class="cover-meta">
+    <div class="meta-item"><span class="meta-label">Author</span><span class="meta-val">Vishnu C</span></div>
+    <div class="meta-item"><span class="meta-label">Target role</span><span class="meta-val">Product / Business Analyst</span></div>
+    <div class="meta-item"><span class="meta-label">Domain</span><span class="meta-val">Consumer App · Growth</span></div>
+    <div class="meta-item"><span class="meta-label">Year</span><span class="meta-val">2025–26</span></div>
+  </div>
+</div>
+
+<!-- SECTION 1 -->
+<div class="cs-section">
+  <div class="section-label">
+    <span class="section-label-num">One</span>
+    <div class="section-label-line"></div>
+    <span class="section-label-text">The Problem</span>
+  </div>
+  <h2>Swiggy built the platform.<br/>Users never discovered it.</h2>
+
+  <p>Swiggy has built something unusual — a platform where you can order dinner, get groceries in 10 minutes, and book a restaurant table, all from one app. They have invested so heavily in Instamart that it now exists both as a feature inside the Swiggy app and as its own standalone app. The intention is clear: Swiggy wants to be present in every moment a user thinks about food — whether cooking at home, ordering in, or dining out. Yet despite this investment, the majority of their food users have never opened Instamart once.</p>
+
+  <p>Based on publicly available data, approximately 65% of Swiggy users use only one service. Most of them are food delivery users — they open the app, search for a restaurant, order food, and close it. Instamart is right there, one tap away, but they never try it.</p>
+
+  <div class="callout orange">
+    <div class="callout-label">Why this matters</div>
+    <p>Converting an existing user to a new service costs almost nothing compared to acquiring a brand new user from scratch. If just 10% of Swiggy's food-only users placed one Instamart order in the next 60 days, that would add hundreds of thousands of orders — without spending a single rupee on new user acquisition.</p>
+  </div>
+
+  <p>This case study diagnoses why that crossover is not happening and recommends three specific, testable interventions to close the gap.</p>
+</div>
+
+<hr class="ruled"/>
+
+<!-- SECTION 2 -->
+<div class="cs-section">
+  <div class="section-label">
+    <span class="section-label-num">Two</span>
+    <div class="section-label-line"></div>
+    <span class="section-label-text">Metrics</span>
+  </div>
+  <h2>How do we know<br/>if it is getting better?</h2>
+
+  <p>Before diagnosing the problem, we need to define exactly how we will measure success — and what we must not break in the process.</p>
+
+  <div class="metric-trio">
+    <div class="metric-card star">
+      <div class="metric-card-type">⭐ North Star</div>
+      <div class="metric-card-name">First Instamart order within 60 days</div>
+      <div class="metric-card-desc">% of food-only users who place their first Instamart order within 60 days. The one number that tells us whether the crossover is actually happening.</div>
+    </div>
+    <div class="metric-card">
+      <div class="metric-card-type">Supporting</div>
+      <div class="metric-card-name">Second Instamart order within 7 days</div>
+      <div class="metric-card-desc">A single order is a transaction. Two orders is the beginning of a habit. This tells us if the behaviour is real and sticky.</div>
+    </div>
+    <div class="metric-card">
+      <div class="metric-card-type">🛡 Guardrail</div>
+      <div class="metric-card-name">Food order frequency must not drop 5%+</div>
+      <div class="metric-card-desc">While pushing Instamart, Swiggy must not cannibalise its core business. A significant drop in food orders would be a disaster.</div>
+    </div>
+  </div>
+
+  <div class="callout amber">
+    <div class="callout-label">Why the guardrail matters</div>
+    <p>A user who tries Instamart once because of a discount and never returns is not a win — it is a false signal. The supporting metric catches this. And the guardrail ensures we are growing the pie, not just moving slices around.</p>
+  </div>
+</div>
+
+<hr class="ruled"/>
+
+<!-- SECTION 3 -->
+<div class="cs-section">
+  <div class="section-label">
+    <span class="section-label-num">Three</span>
+    <div class="section-label-line"></div>
+    <span class="section-label-text">Diagnosis</span>
+  </div>
+  <h2>What actually happens<br/>when you open the app?</h2>
+
+  <p>To understand why food users are not crossing over, I opened the Swiggy app as a regular user and observed the experience firsthand.</p>
+
+  <p>The first thing you see when you open Swiggy is food. The homepage is built entirely around food delivery — restaurants, cuisines, offers. Instamart, Dineout, and other services appear as tabs below the address bar, but they require a deliberate tap to reach. A user who opens Swiggy to order food will scroll through restaurants, place an order, and close the app — without ever naturally encountering Instamart.</p>
+
+  <div class="callout blue">
+    <div class="callout-label">Key observation</div>
+    <p>This is not a user behaviour problem. It is a design and placement problem. Users are not ignoring Instamart — they are simply never being shown it at a moment when it is relevant to them.</p>
+  </div>
+
+  <p>The only moment Swiggy currently attempts to introduce Instamart to a food user is after they have placed a food order — with a ₹50 discount offer. The intention is right, but the timing is wrong. A user who has just ordered dinner is not thinking about groceries. They are thinking about when their food arrives. The offer gets ignored not because users do not want groceries — but because Swiggy is showing it at the wrong moment.</p>
+
+  <div class="callout orange">
+    <div class="callout-label">Three hypotheses</div>
+    <p><strong>H1 — Low visibility:</strong> Most food users never actively notice Instamart because the app never surfaces it to them naturally.<br/><br/><strong>H2 — Wrong trigger moment:</strong> Swiggy attempts to convert food users at the least relevant time in their day — right after they have just ordered food.<br/><br/><strong>H3 — No habit-building mechanism:</strong> A single ₹50 offer can create a one-time transaction, but not a lasting behaviour change.</p>
+  </div>
+</div>
+
+<hr class="ruled"/>
+
+<!-- SECTION 4 -->
+<div class="cs-section">
+  <div class="section-label">
+    <span class="section-label-num">Four</span>
+    <div class="section-label-line"></div>
+    <span class="section-label-text">Recommendations</span>
+  </div>
+  <h2>Three interventions.<br/>Each addresses one hypothesis.</h2>
+
+  <div class="rec-card">
+    <div class="rec-card-header">
+      <div class="rec-card-title">Time-based Instamart surfacing</div>
+      <div class="rec-card-tag">Addresses H1</div>
+    </div>
+    <p>Swiggy currently shows food as the default at all hours. The fix is simple: between 7am and 11am, surface Instamart prominently on the homepage — this is when people think about groceries, breakfast, and what to cook for the day. Between 6pm and 8pm, show it again when dinner cooking decisions are being made. Outside these windows, food remains the default. Show the right service at the right moment.</p>
+    <div class="rec-test">
+      <strong>A/B test:</strong> 50% of users see the current homepage. 50% see a time-aware homepage that surfaces Instamart during morning and evening windows. Primary metric: first Instamart order rate within 30 days.
+    </div>
+  </div>
+
+  <div class="rec-card">
+    <div class="rec-card-header">
+      <div class="rec-card-title">Cook-it-yourself mode</div>
+      <div class="rec-card-tag">Addresses H2</div>
+    </div>
+    <p>When a user searches for a dish on Swiggy food — say "chicken noodles" — show a secondary option below the restaurant results: <em>"Cook it yourself — get all ingredients delivered in 10 minutes via Instamart."</em> Show the ingredient list, estimated cost, and number of servings. This turns a food search into a natural Instamart discovery moment without interrupting the ordering flow for users who still want to order out.</p>
+    <div class="rec-test">
+      <strong>A/B test:</strong> 50% of users searching common home-cookable dishes see the cook-it-yourself option. Primary metric: click-through rate on the Instamart option and first Instamart order rate within 14 days.
+    </div>
+  </div>
+
+  <div class="rec-card">
+    <div class="rec-card-header">
+      <div class="rec-card-title">Instamart add-on at checkout</div>
+      <div class="rec-card-tag">Addresses H3</div>
+    </div>
+    <p>When a user is about to confirm their food order, show one relevant Instamart item — a cold drink, a dessert, or a snack that pairs naturally with what they ordered. <em>"Complete your meal — add a Coke from Instamart, delivered in 10 minutes."</em> This reaches the user when they are already in buying mode, making the addition feel natural rather than intrusive. Since approximately 50% of users enjoy something sweet after a meal, even a 20–25% conversion on this prompt would drive a significant number of first-time Instamart orders daily at zero acquisition cost.</p>
+    <div class="rec-test">
+      <strong>A/B test:</strong> 50% of users see the Instamart add-on prompt at checkout. Primary metric: add-on conversion rate and second Instamart order placed within 7 days.
+    </div>
+  </div>
+</div>
+
+<hr class="ruled"/>
+
+<!-- SECTION 5 -->
+<div class="cs-section">
+  <div class="section-label">
+    <span class="section-label-num">Five</span>
+    <div class="section-label-line"></div>
+    <span class="section-label-text">Expected Impact</span>
+  </div>
+  <h2>What success looks like<br/>in numbers.</h2>
+
+  <div class="impact-row">
+    <div class="impact-cell">
+      <div class="impact-num">20–25%</div>
+      <div class="impact-lbl">of food-only users place first Instamart order within 60 days</div>
+    </div>
+    <div class="impact-cell">
+      <div class="impact-num">0 ₹</div>
+      <div class="impact-lbl">spent on new user acquisition to generate these orders</div>
+    </div>
+    <div class="impact-cell">
+      <div class="impact-num">7 days</div>
+      <div class="impact-lbl">the window that tells us if the habit is forming, not just a transaction</div>
+    </div>
+  </div>
+
+  <p>Combined across the three touchpoints — morning homepage surfacing, cook-it-yourself during food search, and add-on at checkout — a conservative estimate is that 20–25% of currently food-only users would place at least one Instamart order within 60 days. At Swiggy's scale of tens of millions of food users, a 20% crossover rate represents hundreds of thousands of new Instamart orders generated without any new acquisition spend.</p>
+
+  <div class="callout green">
+    <div class="callout-label">What to watch in the first 30 days</div>
+    <p>The most important number after launch is not the 60-day crossover rate — it is the 7-day repeat rate on Instamart. If users who try Instamart through any of these three interventions come back within a week, the habit is forming. If they do not, the interventions created transactions but not behaviour change — and the approach needs to be reconsidered before scaling.</p>
+  </div>
+</div>
+
+<!-- CLOSING -->
+<div class="closing">
+  "The goal is not one Instamart order.<br/>The goal is a user who no longer thinks of Swiggy as only a food app."
+</div>
+
+<div class="footer">
+  <strong>Vishnu C</strong> · Product / Business Analyst<br/>
+  vishnuversuse@gmail.com · linkedin.com/in/vishnucattavarayen<br/>
+  Chennai / Bangalore · Open to relocation
+</div>
+
+</div>
+</body>
+</html>
